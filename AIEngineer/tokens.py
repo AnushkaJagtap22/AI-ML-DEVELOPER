@@ -19,21 +19,18 @@ model = "openai/gpt-oss-120b"
 
 # Prompt
 role = "user"
-prompt = "Suggest a brand name for a new product that is a smartwatch designed for fitness enthusiasts."
+prompt1 = "HI!"
+prompt2 = "Explain time travel in detail."
+prompt3 =  "Write a 1000 word essay on the history of AI."
 
-message_system = {
-        "role": "system",
-        "content": "You are a brand manager who suggests brand names for new products. "
-    }
-
-
-message = {
+for prompt in [prompt1, prompt2, prompt3]:
+    message = {
         "role": "user",
         "content": prompt
     }
 
 
-messages = [message_system,message]
+messages = [message]
 
 # Generate response
 response = client.chat.completions.create(
@@ -41,6 +38,11 @@ response = client.chat.completions.create(
     messages=messages,
     temperature=2,
 )
+usage = response.usage
+print(f"Prompt tokens: {usage.prompt_tokens}, Completion tokens: {usage.completion_tokens}, Total tokens: {usage.total_tokens}")
 
 # Print only the LLM response
-print(response.choices[0].message.content)
+#print(response.choices[0].message.content)
+
+
+
