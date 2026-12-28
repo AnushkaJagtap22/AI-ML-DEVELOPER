@@ -45,30 +45,21 @@ def retrieve(qembedding):
     scores.sort(reverse=True)
     return scores[0]  #line#0.9
 
-
-
-def ask_llm(question,context):
-
-    sys_prompt=f"""answer in one line only. Answer only based on this context. do not hallucinate. Context: {context}"""
-    system_message={
+def ask_llm(question, context):
+    sys_prompt = f"answer in one line only. Answer only based on this context. do not hallucinate. Context: {context}"
+    system_message = {
         "role": "system",
         "content": sys_prompt
-
     }
-    message={
+    message = {
         "role": "user",
         "content": question
     }
-    messages=[system_message, message]
-    response=client.chat.completions.create(model=groqmodel, messages=messages)
-    answer=response.choices[0].message.content
+    messages = [system_message, message]
+
+    response = client.chat.completions.create(
+        model=groqmodel,
+        messages=messages
+    )
+    answer = response.choices[0].message.content
     return answer
-
-
-
-
-query = "How much vacation do I get?"
-qembedding=model.encode(query)
-score,context=retrieve(qembedding)
-answer=ask_llm(query,context)
-print(answer)
